@@ -21,8 +21,10 @@ jobs:
             -e 's/net\.minecraft\.world\.entity\.Monster/net.minecraft.world.entity.monster.Monster/g' \
             -e 's/ParticleTypes\.LANDING_SMOKE/ParticleTypes.LARGE_SMOKE/g' \
             -e 's/protected void readAdditionalSaveData/public void readAdditionalSaveData/g' \
+            -e 's/protected void addAdditionalSaveData/public void addAdditionalSaveData/g' \
             {} +
           sed -i '/^package/a import net.minecraft.world.entity.Entity;' project/src/main/java/com/bardmask/entity/CelestialGodEntity.java
+          sed -i '/^package/a import com.bardmask.song.BardSong;' project/src/main/java/com/bardmask/client/ClientTickHandler.java
       - name: Build
         run: |
           DIR=$(dirname "$(find project -name build.gradle | head -1)")

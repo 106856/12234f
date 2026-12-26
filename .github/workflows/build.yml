@@ -10,10 +10,16 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Unpack
-        run: unzip -o mask_magic_bard_addon*.zip -d project
+        run: |
+          unzip -o mask_magic_bard_addon*.zip -d project
+          ls -R project
       - name: Build
-        run: cd project && chmod +x gradlew && ./gradlew build --no-daemon
+        run: |
+          DIR=$(dirname "$(find project -name gradlew | head -1)")
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: bardmask-jar
-          path: project/build/libs/*.jar
+          path: '**/build/libs/*.jar'

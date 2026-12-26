@@ -15,8 +15,14 @@ jobs:
       - name: Unpack
         run: |
           unzip -o mask_magic_bard_addon*.zip -d project
-          echo "=== СПИСОК ФАЙЛОВ ==="
-          find project -type f
+      - name: Fix
+        run: |
+          find project -name '*.java' -exec sed -i \
+            -e 's/net\.minecraft\.world\.entity\.Monster/net.minecraft.world.entity.monster.Monster/g' \
+            -e 's/ParticleTypes\.LANDING_SMOKE/ParticleTypes.LARGE_SMOKE/g' \
+            -e 's/protected void readAdditionalSaveData/public void readAdditionalSaveData/g' \
+            {} +
+          sed -i '/^package/a import net.minecraft.world.entity.Entity;' project/src/main/java/com/bardmask/entity/CelestialGodEntity.java
       - name: Build
         run: |
           DIR=$(dirname "$(find project -name build.gradle | head -1)")

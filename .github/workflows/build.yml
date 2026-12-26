@@ -13,8 +13,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Unpack source archive
-        run: unzip -o mask_magic_bard_addon.zip -d project
+            - name: Unpack source archive
+        run: unzip -o mask_magic_bard_addon*.zip -d project
+        
 
       - name: Build
         run: |
